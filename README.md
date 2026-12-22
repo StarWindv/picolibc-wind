@@ -1,6 +1,7 @@
 # Picolibc for RISC-Wind
 
-本仓库是面向 RISC-Wind 的 picolibc 移植, 只保留 Wind 架构后端. 
+本仓库是面向[RISC-Wind](https://github.com/starwindv/risc-wind)的[picolibc](https://github.com/picolibc/picolibc)移植
+只保留 Wind 架构后端. 
 其他架构的上游实现和通用说明见原版文档 [`PICOLIBC_README`](PICOLIBC_README.md). 
 
 ## Wind 后端组成
@@ -41,16 +42,16 @@ ninja -C ../picolibc-build
 
 工具查找可通过以下环境变量覆盖: 
 
-| 环境变量 | 作用 |
-|---|---|
-| `WIND_ROOT` | Wind 仓库根目录 |
-| `WIND_CLANG` | clang 路径 |
-| `WIND_LLVM_WINDLLC` | `windllc-llvm` 路径 |
-| `WIND_WINDASM` | `windasm` 路径 |
-| `WIND_WINDLD` | `windld` 路径 |
-| `WIND_AR` | `llvm-ar`/`ar` 路径 |
-| `WIND_PICOLIBC_BUILD` | picolibc 构建目录 (默认自动寻找同级 `picolibc-build`)  |
-| `WIND_LDSCRIPT` | 自定义链接脚本 (默认 `scripts/wind.ld`)  |
+| 环境变量              | 作用                                                  |
+|-----------------------|-------------------------------------------------------|
+| `WIND_ROOT`           | Wind 仓库根目录                                       |
+| `WIND_CLANG`          | clang 路径                                            |
+| `WIND_LLVM_WINDLLC`   | `windllc-llvm` 路径                                   |
+| `WIND_WINDASM`        | `windasm` 路径                                        |
+| `WIND_WINDLD`         | `windld` 路径                                         |
+| `WIND_AR`             | `llvm-ar`/`ar` 路径                                   |
+| `WIND_PICOLIBC_BUILD` | picolibc 构建目录 (默认自动寻找同级 `picolibc-build`) |
+| `WIND_LDSCRIPT`       | 自定义链接脚本 (默认 `scripts/wind.ld`)               |
 
 ## 编译并链接程序
 
