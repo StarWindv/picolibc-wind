@@ -1,0 +1,37 @@
+# Cross file for RISC-Wind.
+#
+# Example (from the picolibc source root):
+#   meson setup ../picolibc-build --cross-file scripts/cross-wind.txt \
+#     -Dmultilib=false -Dtests=false -Dthread-local-storage=false \
+#     -Datomic-ungetc=false -Derrno-function=false -Dsemihost=true \
+#     -Dos-fallback=true -Dformat-default=double -Dio-long-long=true \
+#     -Dio-c99-formats=true -Dio-float-exact=true -Dpicolibc-export=false
+#
+# WIND_CLANG, WIND_LLVM_WINDLLC, WIND_WINDASM, WIND_WINDLD and WIND_AR can
+# override tool lookup; WIND_PICOLIBC_BUILD selects the build directory used
+# by scripts/windcc.py when linking test programs.
+
+[binaries]
+c = ['python', '@DIRNAME@/windcc.py']
+cpp = ['python', '@DIRNAME@/windcc.py']
+ar = ['python', '@DIRNAME@/wind-ar.py']
+as = ['python', '@DIRNAME@/windcc.py']
+nm = '@DIRNAME@/wind-nm.py'
+strip = 'llvm-strip'
+
+[host_machine]
+system = 'none'
+cpu_family = 'wind'
+cpu = 'wind'
+endian = 'little'
+
+[properties]
+skip_sanity_check = true
+has_link_defsym = false
+has_link_alias = false
+librt = []
+default_flash_addr = '0x4000'
+default_flash_size = '0x00020000'
+default_ram_addr = '0x20000'
+default_ram_size = '0x00018000'
+stack_symbol = '__stack'

@@ -1,12 +1,59 @@
-#!/bin/sh
-NM="$1"
-FILE="$2"
-OUTPUT="$3"
+#!/usr/bin/env python3
+"""Check an archive for duplicate exported symbols.
 
-"$NM" -g "$FILE" 2>/dev/null | grep ' [A-CEG-MO-TVX-Z] ' | grep -v '__x86' | sort | uniq -d > "$OUTPUT"
-if [ -e "$OUTPUT" ] && [ -s "$OUTPUT" ]; then
-    echo "Duplicate names in ${FILE}"
-    cat "$OUTPUT"
-    exit 1
-fi
-exit 0
+Portable replacement for the original POSIX shell script so the picolibc
+build works on Windows hosts without an `sh` in PATH.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+
+def nm_command(nm_path: str) -> list[str]:
+    path = Path(nm_path)
+    if path.suffix == ".py":
+        return [sys.executable, nm_path]
+    try:
+        first_line = path.read_text(encoding="utf-8", errors="ignore").splitlines()[0]
+    except (OSError, IndexError):
+        first_line = ""
+    if "python" in first_line:
+        return [sys.executable, nm_path]
+    return [nm_path]
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 4:
+        print("usage: duplicate-names <nm> <archive> <output>", file=sys.stderr)
+        return 2
+    nm_path, archive, output = argv[1], argv[2], argv[3]
+    proc = subprocess.run(nm_command(nm_path) + ["-g", archive],
+                          capture_output=True, text=True)
+    if proc.returncode != 0:
+        print(proc.stderr, file=sys.stderr, end="")
+        return proc.returncode
+    counts: dict[str, int] = {}
+    lines: list[str] = []
+    for line in proc.stdout.splitlines():
+        parts = line.split()
+        if len(parts) < 3:
+            continue
+        kind, name = parts[1], parts[2]
+        if len(kind) == 1 and kind in "ACEGMOTVXZ" and "__x86" not in name:
+            counts[line] = counts.get(line, 0) + 1
+            lines.append(line)
+    duplicates = sorted(line for line in set(lines) if counts[line] > 1)
+    Path(output).write_text("".join(line + "\n" for line in duplicates),
+                            encoding="utf-8")
+    if duplicates:
+        print(f"Duplicate names in {archive}")
+        for line in duplicates:
+            print(line)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

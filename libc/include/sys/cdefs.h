@@ -399,7 +399,7 @@
  * during configuration.
  */
 
-#if __has_builtin(__builtin_add_overflow)
+#if __has_builtin(__builtin_add_overflow) && !defined(__wind__)
 #define __HAVE_BUILTIN_ADD_OVERFLOW 1
 #endif
 #if __has_builtin(__builtin_alloca)
@@ -453,7 +453,7 @@
 #if __has_builtin(__builtin_issignaling)
 #define __HAVE_BUILTIN_ISSIGNALING 1
 #endif
-#if __has_builtin(__builtin_mul_overflow)
+#if __has_builtin(__builtin_mul_overflow) && !defined(__wind__)
 #define __HAVE_BUILTIN_MUL_OVERFLOW 1
 #endif
 #if __has_builtin(__builtin_stdc_bit_width)

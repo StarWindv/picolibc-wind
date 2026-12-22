@@ -434,7 +434,12 @@ _BEGIN_STD_C
 #define _JBLEN 12
 #endif
 
-#ifdef __riscv
+#ifdef __wind__
+#define _JBTYPE long long
+#define _JBLEN 8
+#endif
+
+#if defined(__riscv) && !defined(__wind__)
 /* _JBTYPE using long long to make sure the alignment is align to 8 byte,
    otherwise in rv32imafd, store/restore FPR may mis-align.  */
 #define _JBTYPE long long

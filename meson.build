@@ -2184,7 +2184,7 @@ foreach params : targets
 		  build_by_default: true,
 		  input: local_lib_c_link_target,
 		  output: 'libc_duplicates' + target,
-		  command: [duplicate_names, nm, '@INPUT@', '@OUTPUT@'],
+		  command: [duplicate_names, nm.full_path(), '@INPUT@', '@OUTPUT@'],
 		  install: false)
   endif
 endforeach
