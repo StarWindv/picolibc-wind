@@ -196,7 +196,7 @@ def filter_compile_args(args: list[str], source: str, output: str | None):
 
 
 def clang_common_args() -> list[str]:
-    return [
+    args = [
         "--target=riscv64-unknown-elf",
         "-D__wind__=1",
         "-D__WIND__=1",
@@ -207,6 +207,10 @@ def clang_common_args() -> list[str]:
         "-fno-builtin",
         "-fno-stack-protector",
     ]
+    resource_dir = os.environ.get("WIND_CLANG_RESOURCE_DIR")
+    if resource_dir:
+        args.extend(["-resource-dir", resource_dir])
+    return args
 
 
 def run(cmd: list[str]) -> int:

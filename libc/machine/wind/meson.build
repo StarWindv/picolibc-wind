@@ -8,6 +8,7 @@ srcs_machine = [
   'setjmp.S',
   'softfloat_core.c',
   'softfloat.c',
+  'multi3.c',
 ]
 
 foreach params : lib_variants
